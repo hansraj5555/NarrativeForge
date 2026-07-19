@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NarrativeForge – Swiss Brutalist dev-tool aesthetic */
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@700,500,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+    --nf-bg: 10 10 10;              /* #0A0A0A */
+    --nf-panel: 18 18 18;           /* #121212 */
+    --nf-panel-2: 24 24 27;         /* #18181B */
+    --nf-terminal: 0 0 0;           /* #000 */
+    --nf-border: 39 39 42;          /* #27272A */
+    --nf-border-2: 63 63 70;        /* #3F3F46 */
+    --nf-text: 255 255 255;
+    --nf-text-2: 161 161 170;       /* #A1A1AA */
+    --nf-text-3: 113 113 122;       /* #71717A */
+    --nf-accent: 255 69 0;          /* #FF4500 forge orange */
+    --nf-accent-hover: 224 60 0;    /* #E03C00 */
+    --nf-success: 16 185 129;
+    --nf-error: 239 68 68;
+    --nf-warn: 245 158 11;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 7%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 7%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 16 100% 50%;
+        --primary-foreground: 0 0% 4%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 240 4% 16%;
+        --input: 240 4% 16%;
+        --ring: 16 100% 50%;
+        --radius: 0.25rem;
+    }
+}
+
+html,
+body,
+#root {
+    background: rgb(var(--nf-bg));
+    color: rgb(var(--nf-text));
+    min-height: 100vh;
+}
+
+body {
+    margin: 0;
+    font-family: "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "ss02";
+}
+
+.font-display {
+    font-family: "Cabinet Grotesk", sans-serif;
+    letter-spacing: -0.02em;
+}
+.font-mono,
+code,
+pre {
+    font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+/* subtle grain overlay */
+.nf-grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+}
+
+::selection {
+    background: rgb(var(--nf-accent) / 0.35);
+    color: rgb(var(--nf-text));
+}
+
+/* thin scrollbars */
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    background: rgb(var(--nf-border-2));
+    border-radius: 0;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--nf-accent) / 0.7);
+}
+
+/* Blinking terminal cursor */
+.nf-cursor::after {
+    content: "_";
+    margin-left: 2px;
+    animation: nf-blink 1s steps(2, start) infinite;
+}
+@keyframes nf-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* Node pulse when running */
+.nf-pulse {
+    box-shadow: 0 0 0 0 rgb(var(--nf-accent) / 0.7);
+    animation: nf-pulse 1.6s ease-out infinite;
+}
+@keyframes nf-pulse {
+    70% {
+        box-shadow: 0 0 0 12px rgb(var(--nf-accent) / 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgb(var(--nf-accent) / 0);
+    }
+}
+
+/* Utility classes */
+.nf-border {
+    border: 1px solid rgb(var(--nf-border));
+}
+.nf-border-t {
+    border-top: 1px solid rgb(var(--nf-border));
+}
+.nf-panel {
+    background: rgb(var(--nf-panel));
+}
+.nf-panel-2 {
+    background: rgb(var(--nf-panel-2));
+}
+.nf-terminal {
+    background: rgb(var(--nf-terminal));
+}
+.nf-mono-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(var(--nf-text-3));
+}
+.nf-hard-shadow {
+    box-shadow: 4px 4px 0px rgb(var(--nf-accent));
+}
+.nf-hard-shadow-white {
+    box-shadow: 4px 4px 0px rgb(var(--nf-text));
+}
+
+/* Base border color for shadcn components */
+@layer base {
+    * {
+        border-color: rgb(var(--nf-border));
+    }
+    body {
+        background: rgb(var(--nf-bg));
+        color: rgb(var(--nf-text));
+    }
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}
